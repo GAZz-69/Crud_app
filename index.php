@@ -6,7 +6,7 @@
                 <p class="text-secondary mb-4">
                     Welcome to your simple PHP CRUD application. Manage records cleanly and easily.
                 </p>
-
+                //lets see hehere
                 <div class="d-flex justify-content-center mb-4">
                     <button type="button" class="btn btn-light fw-semibold px-4 py-2" data-bs-toggle="modal"
                         data-bs-target="#exampleModal">Add Record</button>
