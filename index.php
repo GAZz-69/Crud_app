@@ -1,4 +1,5 @@
             <?php
+            // Include database connection ($connection) and shared HTML header/Bootstrap CSS
             include 'dbcon.php'; //  connection file here
             include 'head.php';
             ?>
@@ -7,6 +8,7 @@
                     Welcome to your simple PHP CRUD application. Manage records cleanly and easily.
                 </p>
                 //lets see hehere
+                <!-- Trigger button to open the "Add A Record" Bootstrap modal -->
                 <div class="d-flex justify-content-center mb-4">
                     <button type="button" class="btn btn-light fw-semibold px-4 py-2" data-bs-toggle="modal"
                         data-bs-target="#exampleModal">Add Record</button>
@@ -26,6 +28,7 @@
                         </thead>
                         <tbody>
                             <?php
+                                // Fetch all student records from the database to populate the table
                                 // PHP code to fetch and display records    
                                 $query = "SELECT * FROM students"; // Assuming 'users' is your table name
                                 $result = mysqli_query($connection, $query);
@@ -33,6 +36,7 @@
                                     die("Query Failed: " . mysqli_error($connection));
                                 }
                                 else{
+                                    // Loop through each row and render table cells with Update/Delete links carrying the row ID
                                     while($row = mysqli_fetch_assoc($result)){
                             ?>
                             <tr>
@@ -50,6 +54,7 @@
 
                         </tbody>
                     </table>
+                        <!-- Display feedback messages passed via URL query parameters after insert/update/delete -->
                         <?php
                             if(isset($_GET['message'])){
                                 echo "<H6>".$_GET['message']."</H6>";
@@ -70,6 +75,7 @@
                                 echo "<H6>".$_GET['delete_message']."</H6>";
                             }
                         ?>   
+                    <!-- Bootstrap Modal: submits new student data via POST to insert_data.php -->
                     <!-- Modal -->
                     <form action="insert_data.php" method="POST">
                         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
@@ -109,4 +115,7 @@
                         </div>
                     </form>
                 </div>
-            <?php include 'footer.php'; ?>
+            <?php
+            // Include shared closing layout tags and Bootstrap JS bundle
+            include 'footer.php';
+            ?>
